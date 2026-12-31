@@ -982,7 +982,7 @@ footer {
   color: rgba(242,234,215,0.65); line-height: 1.7;
 }
 </style>
-<link rel="stylesheet" href="/privacy-style.css?v=20261230">
+<link rel="stylesheet" href="/privacy-style.css?v=20261230-sweep">
 </head>
 <body><a class="skip-link" href="#hero">Skip to content / Ir al contenido</a>
 
@@ -990,7 +990,7 @@ footer {
 <header id="site-header">
   <a href="#" class="header-logo" style="font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--cream);letter-spacing:0.02em;white-space:nowrap;">Build Better <span style="color:var(--gold-lt);">Together</span></a>
   <div style="display:flex;align-items:center;gap:12px;">
-    <button aria-label="Cambiar a español" id="lang-toggle" onclick="toggleLang()" style="background:transparent;border:1px solid rgba(184,133,42,0.4);color:var(--gold-lt);font-family:var(--sans);font-size:0.7rem;font-weight:600;letter-spacing:0.12em;padding:6px 14px;border-radius:2px;cursor:pointer;transition:all 0.2s;">ES</button>
+    <button aria-label="ES – Cambiar a español" id="lang-toggle" onclick="toggleLang()" style="background:transparent;border:1px solid rgba(184,133,42,0.4);color:var(--gold-lt);font-family:var(--sans);font-size:0.7rem;font-weight:600;letter-spacing:0.12em;padding:6px 14px;border-radius:2px;cursor:pointer;transition:all 0.2s;">ES</button>
     <a href="#cta" class="header-cta" data-i18n="header_cta">Start the Conversation</a>
   </div>
 </header>
@@ -2118,7 +2118,7 @@ function applyLang(lang) {
     opts.forEach((opt, i) => { if (roleOpts[lang][i]) opt.textContent = roleOpts[lang][i]; });
   }
   const btn = document.getElementById('lang-toggle');
-  if (btn) { btn.textContent = t.lang_btn; btn.setAttribute('aria-label',lang==='en'?'Cambiar a español':'Switch to English'); }
+  if (btn) { btn.textContent = t.lang_btn; btn.setAttribute('aria-label',lang==='en'?'ES – Cambiar a español':'EN – Switch to English'); }
   document.documentElement.lang = lang;
   // Update browser tab title
   document.title = lang === 'en'
