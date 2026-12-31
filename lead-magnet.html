@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>5 Signs Your Community Is Ready to Build Together | Regen Business Labs</title>
@@ -8,8 +9,6 @@
 <meta property="og:title" content="5 Signs Your Community Is Ready to Build Together">
 <meta property="og:description" content="A free diagnostic for the South Pacific Costa Rica community. If you recognize what is described here, share it. Ask someone: is this us?">
 <meta property="og:image" content="https://regenbusinesslabs.com/images/logo-stacked-color.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -72,6 +71,7 @@ body { background: var(--cream); color: var(--text); font-family: var(--sans); l
   .sign-num { font-size: 2rem; text-align: left; width: auto; }
 }
 </style>
+<link rel="stylesheet" href="/privacy-style.css?v=20261230">
 </head>
 <body>
 
@@ -146,15 +146,15 @@ body { background: var(--cream); color: var(--text); font-family: var(--sans); l
 <section class="optin-section" id="optin">
   <div class="optin-inner">
     <div class="optin-eyebrow">What Comes Next</div>
-    <h2 class="optin-h2">There is a pilot<br><em>already in motion.</em></h2>
-    <p class="optin-sub">Regen Business Labs is building the economic infrastructure this region needs — bilingual, professionally facilitated, privately funded. Leave your email and we will send you the full pilot brief. No pressure. A real conversation between people who care about this place.</p>
-    <form class="optin-form" id="lm-form">
-      <input class="optin-input" type="email" name="email" placeholder="Your email address" required autocomplete="email">
+    <h2 class="optin-h2">There is a pilot<br><em>proposed for the region.</em></h2>
+    <p class="optin-sub">Read the proposed pilot scope and budget without signing up. If you are an adult and would like a follow-up, you may optionally submit your email.</p>
+    <a class="optin-submit" href="/#pilot">Read the pilot brief (no signup)</a><form class="optin-form" id="lm-form" method="POST" action="https://formspree.io/f/maqazgqo">
+      <label for="lm-email">Email (optional follow-up)</label><input id="lm-email" class="optin-input" type="email" name="email" placeholder="Your email address" required autocomplete="email">
       <input type="hidden" name="_subject" value="Lead Magnet: 5 Signs Opt-In">
       <input type="hidden" name="source" value="lead-magnet">
-      <button class="optin-submit" type="submit" id="lm-submit">Send Me the Pilot Brief →</button>
-      <div class="optin-error" id="lm-error">Something went wrong. Please try again or email us directly.</div>
-      <p class="optin-privacy">No spam. No pressure. Your email is used only to follow up on this conversation.</p>
+      <p class="consent-row"><label><input type="checkbox" name="contact_consent" value="adult_contact_2026-12-30" required> <span data-i18n="consent">I am 18 or older and consent to the use of my information to respond to this request. No marketing signup.</span></label></p><button class="optin-submit" type="submit" id="lm-submit">Request follow-up</button>
+      <div class="optin-error" id="lm-error" role="alert">Something went wrong. Please try again or email us directly.</div>
+      <p class="optin-privacy">Formspree processes your email so we can respond. <a href="/legal.html">Privacy policy</a>.</p>
     </form>
   </div>
 </section>
@@ -174,7 +174,7 @@ document.getElementById('lm-form').addEventListener('submit', async function(e) 
   e.preventDefault();
   const btn = document.getElementById('lm-submit');
   const errEl = document.getElementById('lm-error');
-  btn.disabled = true;
+  if (btn.disabled) return; btn.disabled = true;
   btn.textContent = 'Sending…';
   errEl.style.display = 'none';
 
@@ -193,11 +193,12 @@ document.getElementById('lm-form').addEventListener('submit', async function(e) 
     }
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = 'Send Me the Pilot Brief →';
+    btn.textContent = 'Request follow-up';
     errEl.style.display = 'block';
   }
 });
 </script>
 
+<footer class="compliance-footer"><a href="/legal.html">Privacy, cookies, terms &amp; refunds</a> · <a lang="es" href="/legal.html#es">Privacidad, cookies, términos y reembolsos</a> · <a href="/#cta">Data requests / Solicitudes de datos</a></footer>
 </body>
 </html>
